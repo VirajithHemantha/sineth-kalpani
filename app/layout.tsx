@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: `The Wedding of ${couple}`,
     description: "You have received a special invitation. Open to view details.",
-    images: [invitation.heroPhoto],
+    images: [invitation.previewImage],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#1e3a6e" };
+export const viewport: Viewport = { themeColor: "#644e50" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

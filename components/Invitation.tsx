@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { calendarUrl, invitation as inv } from "@/lib/config";
 import Countdown from "./Countdown";
-import Gallery from "./Gallery";
 import RsvpForm from "./RsvpForm";
 import Wishes from "./Wishes";
 import BottomNav from "./BottomNav";
@@ -102,7 +100,6 @@ export default function Invitation({ guest }: { guest?: string }) {
 
             <p className="dear">Dear,</p>
             <p className="guest">{guest ?? "Honoured Guest"}</p>
-            <p className="apology">We apologise if there is any misspelling of your name or title</p>
             <button className="btn open-btn" onClick={open}>
               Open Invitation
             </button>
@@ -117,6 +114,14 @@ export default function Invitation({ guest }: { guest?: string }) {
           <Sparkles count={16} />
           <HeroCollage />
         </section>
+
+        {guest && (
+          <section className="section invite-line reveal">
+            <p>
+              We cordially invite <span className="script">{guest}</span> to celebrate our special day with us.
+            </p>
+          </section>
+        )}
 
         {/* Countdown */}
         <section className="section countdown-sec">
@@ -155,24 +160,6 @@ export default function Invitation({ guest }: { guest?: string }) {
                   </div>
                 )}
                 <article className={`person reveal ${i === 0 ? "is-bride" : "is-groom"}`}>
-                  <div className="portrait">
-                    <Framed name="frameArch" className="person-frame" sizes="(max-width: 600px) 70vw, 260px" pad={-1.4}>
-                      <div className="portrait-photo">
-                        <Image
-                          src={p.photo}
-                          alt={p.full}
-                          fill
-                          sizes="(max-width: 600px) 60vw, 220px"
-                          style={{ objectPosition: p.photoPosition }}
-                          unoptimized={p.photo.startsWith("http")}
-                        />
-                      </div>
-                    </Framed>
-                    <Orn name={i === 0 ? "floralBlue" : "floralLily"} className="portrait-flower" sizes="130px" />
-                    <div className="portrait-fly" aria-hidden="true">
-                      <Orn name={i === 0 ? "butterflyBlue" : "butterflyIvory"} sizes="50px" />
-                    </div>
-                  </div>
                   <p className="person-role">{i === 0 ? "The Bride" : "The Groom"}</p>
                   <h4 className="script">{p.full}</h4>
                   <span className="person-rule" aria-hidden="true" />
@@ -181,14 +168,16 @@ export default function Invitation({ guest }: { guest?: string }) {
                     <br />
                     <span>{p.parents}</span>
                   </p>
-                  <a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" />
-                    </svg>
-                    {p.instagram}
-                  </a>
+                  {p.instagram && (
+                    <a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" />
+                      </svg>
+                      {p.instagram}
+                    </a>
+                  )}
                 </article>
               </div>
             ))}
@@ -224,35 +213,33 @@ export default function Invitation({ guest }: { guest?: string }) {
         <WeddingTimeline />
 
         {/* Story */}
-        <section className="section story-sec" id="story">
-          <Orn name="branch" className="story-branch" sizes="220px" />
-          <Butterfly ivory className="b-story" />
-          <SectionTitle eyebrow="Our Journey" title="Love Story" />
-          <ol className="timeline">
-            {inv.story.map((s) => (
-              <li className="reveal" key={s.year}>
-                <span className="yr">{s.year}</span>
-                <h5>{s.title}</h5>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {inv.story.length > 0 && (
+          <section className="section story-sec" id="story">
+            <Orn name="branch" className="story-branch" sizes="220px" />
+            <Butterfly ivory className="b-story" />
+            <SectionTitle eyebrow="Our Journey" title="Love Story" />
+            <ol className="timeline">
+              {inv.story.map((s) => (
+                <li className="reveal" key={s.year}>
+                  <span className="yr">{s.year}</span>
+                  <h5>{s.title}</h5>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <RibbonDivider />
 
-        {/* Gallery */}
-        <section className="section" id="gallery">
-          <SectionTitle eyebrow="Moments" title="Our Gallery" />
-          <Gallery images={inv.gallery} />
-        </section>
-
         {/* RSVP */}
-        <section className="section rsvp-sec" id="rsvp">
-          <Orn name="floralBlue" className="corner bl" sizes="220px" />
-          <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
-          <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
-        </section>
+        {inv.whatsapp && (
+          <section className="section rsvp-sec" id="rsvp">
+            <Orn name="floralBlue" className="corner bl" sizes="220px" />
+            <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
+            <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
+          </section>
+        )}
 
         {/* Wishes */}
         <section className="section" id="wishes">
