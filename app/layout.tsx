@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Montserrat, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, Mea_Culpa, Montserrat, Pinyon_Script } from "next/font/google";
 import { invitation } from "@/lib/config";
 import "./globals.css";
 
@@ -10,6 +10,8 @@ const serif = Cormorant_Garamond({
   variable: "--font-serif",
 });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+// couple's names and monogram letters
+const names = Mea_Culpa({ subsets: ["latin"], weight: "400", variable: "--font-names" });
 const sans = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-sans" });
 
 const couple = invitation.coupleNames;
@@ -28,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#644e50" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${script.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${script.variable} ${names.variable} ${sans.variable}`}>
       <body className="locked">{children}</body>
     </html>
   );

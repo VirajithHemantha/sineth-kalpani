@@ -8,14 +8,14 @@ export const invitation = {
 
   bride: {
     short: "Kalpani",
-    full: "Kalpani Geeganage",
+    full: "Kalpani Pramodika",
     parents: "Mr. & Mrs. Geeganage",
     relation: "Beloved daughter of",
     instagram: "", // username without @; leave empty to hide the link
   },
   groom: {
     short: "Sineth",
-    full: "Sineth Wickramasinghe",
+    full: "Sineth Chandika",
     parents: "Mr. & Mrs. Wickramasinghe",
     relation: "Beloved son of",
     instagram: "",
@@ -38,17 +38,10 @@ export const invitation = {
 
   events: [
     {
-      name: "Poruwa Ceremony",
-      day: "Thursday, 11 February 2027",
-      time: "09:15 AM",
-      venue: "Saminro Grand Place",
-      address: "No. 287, Makola Road, Kiribathgoda",
-      map: "https://www.google.com/maps/search/?api=1&query=Saminro+Grand+287+Makola+Road+Kiribathgoda",
-    },
-    {
       name: "Wedding Celebration",
       day: "Thursday, 11 February 2027",
       time: "09:00 AM – 04:30 PM",
+      poruwaTime: "09:15 AM",
       venue: "Saminro Grand Place",
       address: "No. 287, Makola Road, Kiribathgoda",
       map: "https://www.google.com/maps/search/?api=1&query=Saminro+Grand+287+Makola+Road+Kiribathgoda",

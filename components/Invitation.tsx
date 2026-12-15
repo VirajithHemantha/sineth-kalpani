@@ -196,6 +196,7 @@ export default function Invitation({ guest }: { guest?: string }) {
                   <h4 className="script">{e.name}</h4>
                   <p className="day">{e.day}</p>
                   <p className="time">{e.time}</p>
+                  <p className="poruwa">Poruwa Ceremony · {e.poruwaTime}</p>
                   <p className="place">
                     <b>{e.venue}</b>
                     <br />

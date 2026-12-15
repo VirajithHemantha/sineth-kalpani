@@ -16,6 +16,7 @@
   --shadow: 0 22px 44px -22px rgba(70, 52, 54, 0.45);
   --serif: var(--font-serif), Georgia, serif;
   --script: var(--font-script), cursive;
+  --names: var(--font-names), cursive;
   --sans: var(--font-sans), system-ui, sans-serif;
 }
 
@@ -299,6 +300,7 @@ main.shown .c-card { opacity: 1; transform: none; }
 .event-frame h4 { color: var(--ivory); font-size: clamp(1.9rem, 7vw, 2.3rem); line-height: 1.1; margin-bottom: .3rem; }
 .event-frame .day { font-family: var(--sans); font-size: .72rem; letter-spacing: .06em; color: var(--sky); }
 .event-frame .time { font-size: 1.3rem; color: var(--gold-soft); margin: .15rem 0 .4rem; }
+.event-frame .poruwa { color: var(--gold-soft); font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; }
 .event-frame .place { color: var(--ivory); font-size: .95rem; line-height: 1.35; }
 .event-frame .btn { margin-top: .7rem; }
 
@@ -484,6 +486,12 @@ body:not(.locked) .music-btn { display: grid; }
 .c-skyline { color: var(--dusty); }
 .btn-silver { background: linear-gradient(135deg, #8aa6b8, var(--dusty) 55%, #5c7b90); color: #fff; border-color: var(--gold-soft); text-shadow: 0 1px 2px rgba(42, 31, 32, .45); }
 .bottom-nav, .music-btn { border-color: var(--gold); }
+
+/* ---------- Couple's names + monogram letters: second cursive ---------- */
+.couple, .c-card-name, .person h4, .cover-monogram, .seal-mono, .c-mono .script { font-family: var(--names); word-spacing: .12em; }
+/* tall swashes: extend the painted area without shifting the layout */
+.couple, .c-card-name, .person h4, .c-mono .script { padding-block: .3em; margin-block: -.3em; }
+.cover-monogram { font-size: clamp(3.4rem, 16vw, 4.8rem); line-height: 1; letter-spacing: 0; padding: .35em .4em; margin-block: -.35em .1rem; }
 
 /* ---------- Personal invite line ---------- */
 .invite-line { padding-block: 40px 20px; }
