@@ -234,13 +234,11 @@ export default function Invitation({ guest }: { guest?: string }) {
         <RibbonDivider />
 
         {/* RSVP */}
-        {inv.whatsapp && (
-          <section className="section rsvp-sec" id="rsvp">
-            <Orn name="floralBlue" className="corner bl" sizes="220px" />
-            <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
-            <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
-          </section>
-        )}
+        <section className="section rsvp-sec" id="rsvp">
+          <Orn name="floralBlue" className="corner bl" sizes="220px" />
+          <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
+          <RsvpForm defaultName={guest} notify={notify} />
+        </section>
 
         {/* Wishes */}
         <section className="section" id="wishes">

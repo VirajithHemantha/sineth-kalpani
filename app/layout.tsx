@@ -17,12 +17,14 @@ const sans = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500"], var
 const couple = invitation.coupleNames;
 
 export const metadata: Metadata = {
+  metadataBase: invitation.siteUrl ? new URL(invitation.siteUrl) : undefined,
   title: `${couple} — Wedding Invitation`,
   description: `You are invited to the wedding of ${couple}.`,
   openGraph: {
     title: `The Wedding of ${couple}`,
     description: "You have received a special invitation. Open to view details.",
-    images: [invitation.previewImage],
+    images: [{ url: invitation.previewImage, width: 1200, height: 630, alt: `The Wedding of ${couple}` }],
+    type: "website",
   },
 };
 

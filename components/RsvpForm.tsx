@@ -1,46 +1,61 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { saveToSheet } from "@/lib/sheet";
 
-type Props = { defaultName?: string; couple: string; whatsapp: string };
+type Props = { defaultName?: string; notify: (m: string) => void };
 
-export default function RsvpForm({ defaultName, couple, whatsapp }: Props) {
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+export default function RsvpForm({ defaultName, notify }: Props) {
+  const [sending, setSending] = useState(false);
+  const [attend, setAttend] = useState("Attending");
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const text =
-      `RSVP — ${couple}\n\nName: ${f.get("name")}\nAttendance: ${f.get("attend")}` +
-      `\nGuests: ${f.get("count")}\nWishes: ${f.get("msg") || "-"}`;
-    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    try {
+      await saveToSheet("rsvp", new FormData(form));
+      form.reset();
+      setAttend("Attending");
+      notify("Thank you! Your RSVP was sent.");
+    } catch (err) {
+      console.error(err);
+      notify("Could not send. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <form className="card form reveal" onSubmit={submit}>
       <label>
         Name
-        <input name="name" required placeholder="Your full name" defaultValue={defaultName} />
+        <input name="name" required maxLength={120} placeholder="Your full name" defaultValue={defaultName} />
       </label>
       <label>
         Attendance
-        <select name="attend" required>
+        <select name="attend" required value={attend} onChange={(e) => setAttend(e.target.value)}>
           <option value="Attending">Joyfully attending</option>
           <option value="Not attending">Regretfully unable to attend</option>
         </select>
       </label>
-      <label>
-        Number of guests
-        <select name="count">
-          {[1, 2, 3, 4].map((n) => (
-            <option key={n}>{n}</option>
-          ))}
-        </select>
-      </label>
+      {attend === "Attending" && (
+        <label>
+          Number of guests
+          <select name="count">
+            {[1, 2, 3, 4].map((n) => (
+              <option key={n}>{n}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <label>
         Wishes
-        <textarea name="msg" rows={3} placeholder="Write your wishes for the couple" />
+        <textarea name="msg" rows={3} maxLength={2000} placeholder="Write your wishes for the couple" />
       </label>
-      <button className="btn" type="submit">
-        Send RSVP via WhatsApp
+      <button className="btn" type="submit" disabled={sending}>
+        {sending ? "Sending…" : "Send RSVP"}
       </button>
     </form>
   );

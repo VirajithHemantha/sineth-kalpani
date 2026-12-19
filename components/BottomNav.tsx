@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { invitation as inv } from "@/lib/config";
 import { CalendarIcon, ChatIcon, HeartIcon, HomeIcon } from "./Icons";
 
 const links = [
@@ -9,7 +8,7 @@ const links = [
   { id: "couple", label: "Couple", Icon: HeartIcon },
   { id: "event", label: "Events", Icon: CalendarIcon },
   { id: "rsvp", label: "RSVP", Icon: ChatIcon },
-].filter(({ id }) => id !== "rsvp" || inv.whatsapp);
+];
 
 export default function BottomNav() {
   const [active, setActive] = useState("home");

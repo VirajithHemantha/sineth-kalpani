@@ -21,7 +21,7 @@ export const invitation = {
     instagram: "",
   },
   // used as the link-preview image when the invitation is shared
-  previewImage: "/ornaments/envelope-closed-mauve.webp",
+  previewImage: "/og-image.jpg",
 
   // ISO date with Sri Lanka time (+05:30) — drives the countdown and calendar
   weddingDate: "2027-02-11T09:00:00+05:30",
@@ -65,13 +65,13 @@ export const invitation = {
   // Love story entries, e.g. { year: "2019", title: "First Meeting", text: "..." }. Leave empty to hide the section.
   story: [] as { year: string; title: string; text: string }[],
 
-  // Public address used for guest links made at /admin, e.g. "https://yourdomain.com".
+  // Public address used for guest links made at /admin and for the link-preview image.
   // Leave empty to use whatever address /admin is opened on.
-  siteUrl: "",
+  siteUrl: "https://sineth-kalpani-wedding.vercel.app",
 
-  // Number that receives RSVPs (country code, no +). Sri Lanka = 94
-  // Leave empty to hide the RSVP section.
-  whatsapp: "",
+  // Google Apps Script web app address (ends in /exec) that saves RSVPs and wishes to the Google Sheet.
+  // Setup steps are in google-apps-script/Code.gs. The forms cannot send until this is filled in.
+  sheetUrl: "https://script.google.com/macros/s/AKfycbxjkH3mK-NLZSUORIxBXGXCQNHFEmpzSPnIwOkWY0XbgfEPGpZ7K5eUXCRyLVwV7ENv/exec",
 
   // Put your song at public/music.mp3
   music: "/music.mp3",
